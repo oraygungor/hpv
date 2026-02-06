@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HPV & Beslenme Destek Raporu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0fdfa; /* Teal-50 */
+        }
+
+        /* Özel Kaydırma Çubuğu */
+        ::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        /* Tooltip (İpucu) Stili - Genel */
+        .tooltip-container {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+            border-bottom: 2px dotted #0d9488; /* Teal-600 */
+            font-weight: 600;
+            color: #0f766e;
+        }
+
+        .tooltip-text {
+            visibility: hidden;
+            width: 220px;
+            background-color: #1e293b; /* Slate-800 */
+            color: #fff;
+            text-align: center;
+            border-radius: 8px;
+            padding: 8px;
+            position: absolute;
+            z-index: 50; /* Diğer elementlerin üzerinde kalması için artırıldı */
+            bottom: 135%; /* Biraz daha yukarı */
+            left: 50%;
+            margin-left: -110px; /* Ortalamak için genişliğin yarısı kadar sola çek */
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.85rem;
+            font-weight: 400;
+            line-height: 1.4;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+            pointer-events: none; /* Mouse üzerine gelince titremeyi önler */
+        }
+
+        /* Tooltip Oku */
+        .tooltip-text::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #1e293b transparent transparent transparent;
+        }
+
+        /* Hover Durumu */
+        .tooltip-container:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* SOL Taraf İçin Özel Tooltip Ayarı */
+        /* İlk sütundaki tooltip'lerin sola yaslanması için */
+        .tooltip-container.tooltip-left .tooltip-text {
+            left: 0;
+            margin-left: 0;
+            text-align: left;
+        }
+        .tooltip-container.tooltip-left .tooltip-text::after {
+            left: 20px; /* Ok işaretini metnin başına yaklaştır */
+            margin-left: 0;
+        }
+
+        /* Mobil tablo stili */
+        .table-wrapper {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="text-slate-700 pb-12">
+
+    <!-- Üst Başlık Alanı -->
+    <header class="bg-teal-600 text-white pt-10 pb-20 px-4 shadow-lg relative overflow-hidden">
+        <div class="absolute top-0 right-0 opacity-10 transform translate-x-10 -translate-y-10">
+            <i class="fas fa-microscope text-9xl"></i>
+        </div>
+        <div class="max-w-5xl mx-auto relative z-10">
+            <div class="flex items-center gap-3 mb-2 opacity-90">
+                <i class="fas fa-file-medical-alt"></i>
+                <span class="text-sm font-medium tracking-wide uppercase">Bilimsel Özet Rapor</span>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-bold mb-4">HPV & Beslenme Destek Özeti</h1>
+            <p class="text-teal-100 text-lg max-w-2xl">
+                Aşağıdaki tablo, ilgili 3 bilimsel dosyadan elde edilen kanıta dayalı dozaj ve klinik sonuçları içerir. 
+                Kısaltmaların anlamını görmek için üzerlerine gelebilirsiniz.
+            </p>
+        </div>
+    </header>
+
+    <!-- Ana İçerik -->
+    <main class="max-w-6xl mx-auto px-4 -mt-10 relative z-20">
+        
+        <!-- Tablo Kartı -->
+        <div class="bg-white rounded-xl shadow-xl overflow-hidden mb-8">
+            <div class="p-5 border-b border-slate-100 bg-slate-50 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                    <i class="fas fa-table text-teal-500"></i>
+                    Çalışmalarda Kullanılan Doz ve Bulgular (Özet)
+                </h2>
+                <div class="text-xs text-slate-500 bg-white px-3 py-1 rounded-full border border-slate-200 shadow-sm">
+                    <i class="fas fa-info-circle mr-1"></i> İpucu: Altı çizili terimlerin üzerine gelin.
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-600 text-sm uppercase tracking-wider">
+                            <th class="p-4 font-bold border-b border-slate-200">Ürün / İçerik</th>
+                            <th class="p-4 font-bold border-b border-slate-200 w-1/5">Günlük Net Doz</th>
+                            <th class="p-4 font-bold border-b border-slate-200">Kullanım Şekli & Süre</th>
+                            <th class="p-4 font-bold border-b border-slate-200 w-1/3">Etkinlik & Çalışma Sonuçları</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        
+                        <!-- Satır 1: EGCG Kombinasyonu -->
+                        <tr class="hover:bg-teal-50 transition-colors group">
+                            <td class="p-4 align-top">
+                                <div class="font-bold text-slate-800 text-lg mb-1">EGCG Kombine Tablet</div>
+                                <div class="text-sm text-slate-500">
+                                    (<span class="tooltip-container tooltip-left">EGCG<span class="tooltip-text">Epigallokateşin Gallat (Yeşil çay özü)</span></span> + 
+                                    <span class="tooltip-container tooltip-left">FA<span class="tooltip-text">Folik Asit (Folate)</span></span> + 
+                                    B12 + 
+                                    <span class="tooltip-container tooltip-left">HA<span class="tooltip-text">Hyaluronik Asit</span></span>)
+                                </div>
+                            </td>
+                            <td class="p-4 align-top bg-teal-50/50">
+                                <ul class="text-sm font-semibold text-teal-800 space-y-1 list-none">
+                                    <li>• EGCG 200 mg</li>
+                                    <li>• FA 400 µg</li>
+                                    <li>• B12 1 mg</li>
+                                    <li>• HA 50 mg</li>
+                                </ul>
+                            </td>
+                            <td class="p-4 align-top text-sm">
+                                <div class="flex items-center gap-2 mb-1 text-slate-700">
+                                    <i class="fas fa-pills text-teal-500"></i> Günde 1 tablet
+                                </div>
+                                <div class="text-slate-500">Aç karnına, 6 ay boyunca.</div>
+                            </td>
+                            <td class="p-4 align-top">
+                                <div class="mb-2">
+                                    <span class="inline-block bg-green-100 text-green-800 text-xs px-2 py-1 rounded font-bold border border-green-200">
+                                        Klinik Çalışma
+                                    </span>
+                                    <div class="text-[10px] text-slate-500 mt-1 italic leading-tight">
+                                        (Tek kol/karşılaştırmasız olabilir)
+                                    </div>
+                                </div>
+                                <div class="text-sm text-slate-700 leading-relaxed space-y-2 mt-2">
+                                    <div>
+                                        <strong>Viral Temizlenme (Clearance):</strong><br>
+                                        <span class="text-teal-700 font-bold text-lg">%85,8</span> oranında başarı.
+                                    </div>
+                                    <div>
+                                        <strong>Persistan Enfeksiyonda:</strong><br>
+                                        6 ay sonunda <span class="text-teal-700 font-bold">%71,8</span> negatifleşme.
+                                    </div>
+                                    <div class="text-xs text-slate-500">
+                                        Ayrıca <span class="tooltip-container">CIN<span class="tooltip-text">Servikal İntraepitelyal Neoplazi (Hücresel bozulma)</span></span> lezyonlarında gerileme raporlanmıştır.
+                                    </div>
+                                </div>
+                                <div class="text-xs text-slate-400 mt-2 text-right">Ref: [1]</div>
+                            </td>
+                        </tr>
+
+                        <!-- Satır 2: Probiyotik -->
+                        <tr class="hover:bg-teal-50 transition-colors">
+                            <td class="p-4 align-top">
+                                <div class="font-bold text-slate-800 text-lg mb-1">Probiyotik</div>
+                                <div class="text-sm text-slate-500">
+                                    <span class="tooltip-container tooltip-left">L. crispatus M247<span class="tooltip-text">Lactobacillus crispatus M247 suşu</span></span>
+                                </div>
+                            </td>
+                            <td class="p-4 align-top bg-teal-50/50">
+                                <div class="text-sm font-bold text-teal-800">
+                                    Her saşe ≥20 Milyar <span class="tooltip-container">CFU<span class="tooltip-text">Koloni Oluşturan Birim (Canlı bakteri sayısı)</span></span>
+                                </div>
+                                <div class="text-xs text-teal-600 mt-1">Günde 1 saşe</div>
+                            </td>
+                            <td class="p-4 align-top text-sm">
+                                <div class="flex items-center gap-2 mb-1 text-slate-700">
+                                    <i class="fas fa-tint text-teal-500"></i> Günde 1 (Oral)
+                                </div>
+                                <div class="text-slate-500">Kahvaltı sonrası, suda veya direkt ağızda. 4 ay.</div>
+                            </td>
+                            <td class="p-4 align-top">
+                                <div class="mb-2">
+                                    <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded font-bold border border-blue-200">
+                                        RCT (Güçlü Kanıt)
+                                    </span>
+                                </div>
+                                <div class="text-sm text-slate-700 leading-relaxed space-y-2">
+                                    <div>
+                                        <strong>HPV Temizlenme Oranı:</strong><br>
+                                        Kullanıcı grubunda <span class="text-blue-700 font-bold text-lg">%60</span> iken,<br>
+                                        Kontrol grubunda <span class="text-slate-500 font-semibold">%31,8</span>.
+                                    </div>
+                                    <div class="text-xs text-slate-500">
+                                        <i class="fas fa-check text-green-500"></i> Kontrol grubuna göre anlamlı derecede daha etkili bulunmuştur.
+                                    </div>
+                                </div>
+                                <div class="text-xs text-slate-400 mt-2 text-right">Ref: [2]</div>
+                            </td>
+                        </tr>
+
+                        <!-- Satır 3: Selenyum -->
+                        <tr class="hover:bg-teal-50 transition-colors">
+                            <td class="p-4 align-top">
+                                <div class="font-bold text-slate-800 text-lg mb-1">Selenyum (Se)</div>
+                            </td>
+                            <td class="p-4 align-top bg-teal-50/50">
+                                <div class="text-sm font-bold text-teal-800">200 µg/gün</div>
+                            </td>
+                            <td class="p-4 align-top text-sm">
+                                <div class="flex items-center gap-2 mb-1 text-slate-700">
+                                    <i class="fas fa-capsules text-teal-500"></i> Günlük Takviye
+                                </div>
+                            </td>
+                            <td class="p-4 align-top">
+                                <div class="mb-2">
+                                    <span class="inline-block bg-blue-50 text-blue-600 text-xs px-2 py-1 rounded font-bold border border-blue-100">
+                                        RCT Özeti
+                                    </span>
+                                </div>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    <strong>CIN Lezyon Gerilemesi:</strong> Çalışma özetinde gerilemeyi (regresyon) desteklediği belirtilmiştir.<br><br>
+                                    Metabolik profilleri iyileştirdiği ve anti-inflamatuvar etki gösterdiği raporlanmıştır.
+                                </p>
+                                <div class="text-xs text-slate-400 mt-2 text-right">Ref: [3]</div>
+                            </td>
+                        </tr>
+
+                        <!-- Satır 4: Vitamin D (Vajinal) -->
+                        <tr class="hover:bg-teal-50 transition-colors">
+                            <td class="p-4 align-top">
+                                <div class="font-bold text-slate-800 text-lg mb-1">Vitamin D (Vajinal)</div>
+                                <div class="text-sm text-slate-500">Supozituvar (Fitil)</div>
+                            </td>
+                            <td class="p-4 align-top bg-teal-50/50">
+                                <div class="text-sm font-bold text-teal-800">
+                                    12.500 <span class="tooltip-container tooltip-left">IU<span class="tooltip-text">International Unit (Uluslararası Birim)</span></span> /gün
+                                </div>
+                            </td>
+                            <td class="p-4 align-top text-sm">
+                                <div class="flex items-center gap-2 mb-1 text-slate-700">
+                                    <i class="fas fa-notes-medical text-teal-500"></i> Vajinal Uygulama
+                                </div>
+                            </td>
+                            <td class="p-4 align-top">
+                                <div class="mb-2">
+                                    <span class="inline-block bg-slate-100 text-slate-600 text-xs px-2 py-1 rounded font-bold border border-slate-200">
+                                        Derleme Verisi
+                                    </span>
+                                </div>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    <strong>Lezyon Çözünmesi:</strong> Derleme tablosu özetine göre, çoğu katılımcıda HPV ve CIN lezyonlarında çözülme bildirilmiştir.<br>
+                                    <span class="text-xs text-slate-500 italic mt-1 block">(Çalışma tasarımı: kesitsel)</span>
+                                </p>
+                                <div class="text-xs text-slate-400 mt-2 text-right">Ref: [3]</div>
+                            </td>
+                        </tr>
+
+                        <!-- Satır 5: Vitamin D3 (Oral) -->
+                        <tr class="hover:bg-teal-50 transition-colors">
+                            <td class="p-4 align-top border-b-0">
+                                <div class="font-bold text-slate-800 text-lg mb-1">Vitamin D3 (Oral)</div>
+                                <div class="text-sm text-slate-500">Kolekalsiferol</div>
+                            </td>
+                            <td class="p-4 align-top bg-teal-50/50 border-b-0">
+                                <div class="text-sm font-bold text-teal-800 mb-1">50.000 IU</div>
+                                <div class="text-xs text-amber-600 bg-amber-50 p-1 rounded border border-amber-200 flex gap-1">
+                                    <i class="fas fa-exclamation-triangle mt-0.5"></i>
+                                    <span>Dikkat: Sıklık belirsiz ("Biweekly")</span>
+                                </div>
+                            </td>
+                            <td class="p-4 align-top text-sm border-b-0">
+                                <div class="text-slate-500 italic">
+                                    Şema orijinal kaynakta değişken/muğlak olduğu için tek bir günlük doz verilemiyor.
+                                </div>
+                            </td>
+                            <td class="p-4 align-top border-b-0">
+                                <div class="mb-2">
+                                    <span class="inline-block bg-slate-100 text-slate-600 text-xs px-2 py-1 rounded font-bold border border-slate-200">
+                                        Derleme Verisi
+                                    </span>
+                                </div>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    <strong>Nüksü Önleme:</strong> CIN 2/3 nüksünü önleme ve lezyon gerilemesi raporlanmıştır.
+                                </p>
+                                <div class="text-xs text-slate-400 mt-2 text-right">Ref: [3]</div>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Referanslar -->
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+            <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2">
+                <i class="fas fa-book-medical text-teal-500 mr-2"></i>Referanslar (Sadece İncelenen Dosyalar)
+            </h3>
+            <ul class="text-xs text-slate-500 space-y-3 font-mono">
+                <li class="pl-4 border-l-2 border-teal-200">
+                    <strong class="text-slate-700">[1]</strong> Porcaro, G., et al. (2025). Oral treatment with EGCG, folic acid, vitamin B12, and hyaluronic acid improves HPV clearance and counteracts its persistence: A clinical study. <em>International Journal of Molecular Sciences</em>, 26, 5251.
+                </li>
+                <li class="pl-4 border-l-2 border-teal-200">
+                    <strong class="text-slate-700">[2]</strong> Di Pierro, F., et al. (2025). Effect of orally administered L. crispatus M247 in favoring HR-HPV clearance and CST shift: Results from a randomized, multi-center, placebo-controlled trial. <em>Scientific Reports</em>, 15, 36881.
+                </li>
+                <li class="pl-4 border-l-2 border-teal-200">
+                    <strong class="text-slate-700">[3]</strong> Li, Y., & Zhu, L. (2025). The influence of nutrition on HPV-associated inflammation: A systematic review and meta-analysis. <em>Frontiers in Nutrition</em>, 12, 1612919.
+                </li>
+            </ul>
+        </div>
+
+        <div class="mt-6 text-center text-xs text-slate-400">
+             © 2026 Bilgilendirme Amaçlıdır. Tıbbi tavsiye niteliği taşımaz, çalışma verilerinin özetidir.
+        </div>
+    </main>
+
+</body>
+</html>
